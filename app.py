@@ -42,5 +42,5 @@ city_avg = filtered.groupby("city")["aqi_annual_avg"].mean().sort_values(ascendi
 st.bar_chart(city_avg)
 
 st.subheader("AQI Trend Over Time")
-trend = filtered.pivot_table(index="year", columns="city", values="aqi_annual_avg")
+trend = filtered.pivot_table(index=filtered["year"].astype(str), columns="city", values="aqi_annual_avg")
 st.line_chart(trend)
